@@ -1,14 +1,26 @@
-# Archeion desktop releases
+# Notularia releases
 
-Public installers and the signed in-app updater feed for [Archeion](https://github.com/ppmarkek/Archeion).
+Installers for [Notularia](https://notularia.com), a notes app for studying on macOS and Windows, and the signed
+feed its in-app updater reads.
 
-- Windows: download the NSIS installer from [Releases](https://github.com/ppmarkek/Archeion-releases/releases/latest), then later updates install from Settings → Обновления.
-- Mac: in-app apply stays off until a notarized Developer ID build exists. Ad-hoc builds are recovery only.
+- **Download:** [notularia.com/download](https://notularia.com/download). The first public version, 1.0.0, comes out
+  in January 2027.
+- **Install help:** [notularia.com/help/install](https://notularia.com/help/install).
+- **Known limitations:** [notularia.com/limitations](https://notularia.com/limitations).
 
-The updater reads:
+## What is here
 
-`https://github.com/ppmarkek/Archeion-releases/releases/latest/download/latest.json`
+| Release | What it is |
+|---|---|
+| `v<version>` | Public releases. The newest one is marked Latest; there is none yet. |
+| `mac-test`, `windows-test` | Beta builds for invited testers, who get the link by email. |
+| `mac-local`, `android-test` | Internal test channels. Not for download. |
+| `v0.1.0`, `v0.1.1` | Early Windows test builds from before the app was called Notularia. Kept for reference; please don't install them. |
 
-Artifacts are minisign-signed. The private signing key is not in this repository.
+## Updates
 
-Source and packaging live in [ppmarkek/Archeion](https://github.com/ppmarkek/Archeion). Publish from that repo with `npm run desktop:package:windows` and `npm run desktop:publish:release`, or the **Publish Windows updater** workflow.
+The app checks `releases/latest/download/latest.json` of this repository (beta builds check their own release).
+Every update file is signed, and the app installs only an update whose signature matches the key built into it.
+The private signing key is not in this repository.
+
+Questions: [support@notularia.com](mailto:support@notularia.com).
